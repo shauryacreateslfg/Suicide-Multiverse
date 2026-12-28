@@ -22,7 +22,7 @@ label start:
     "His father always told him that he will be allowed to go out with his friends if he score more thn 95% marks in his boards examination"
     "but this poor boy wasn't aware of the real world"
     "He didn't know the hardships he would have to face after his result"
-    
+
 
     scene bg house
     
@@ -49,13 +49,15 @@ label start:
     k "Mom and dad i feel really stressed if i will even do good in this exam"
     m "Don't worry son you will score excellent marks! "
     m "I have seen your hardwork,I know how hard you have studied."
-    f "I dont really care about any of this"
-    f "I just want good marks from you, so that i can show them to my friends."
+    f "But remember i dont care about how hard you worked, all what matters to me are the marks"
+    f "You still remember the time Mr.Verma's son scored more marks than you in 7th grade? and how they flaunted in front of us?"
+    k "But dad it was 7th grade, this is my 10th standard's boards exam "
+    f "I don't care, you have to score atleast a 95% to even think about what you want otherwise anything less than that makes you grounded"
     f "Also after you're done with your boards i will get you enrolled in the same JEE coaching from where MR.Singh's son studied.."
     k "B-B-But dad do you even care about me? about how i feel ?"
-    f "Hmm yea I do"
     m "Yes honey,your dad really loves you he just doesnt know how to express his feelings"
-    f "Okay now it's getting late,You dont want to be late on your first board exam."
+    f "can you both do this after his exams?? he i salready late for his exams"
+    
     
     hide f
     hide k
