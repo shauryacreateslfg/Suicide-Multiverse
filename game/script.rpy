@@ -1,7 +1,26 @@
-﻿# The script of the game goes in this file.
+﻿image bg christmas:
+    "bg christmas.jpg"
+    xysize(1920, 1080)
 
-# Declare characters used by this game. The color argument colorizes the
-# name of the character.
+image bg exam hall:
+    "bg exam hall.jpg"
+    xysize(1920, 1080)
+
+image bg house:
+    "bg house.jpg"
+    xysize(1920, 1080)
+
+image bg kabir room:
+    "bg kabir room.jpg"
+    xysize(1920,1080)
+
+image bg living room:
+    "bg living room.jpg"
+    xysize(1920,1080)
+
+image bg study desk:
+    "bg study desk.jpg"
+    xysize(1920,1080)
 
 define k = Character("Kabir")
 define f = Character("Father")
@@ -19,7 +38,7 @@ label start:
     "The parties attracted him too"
     "But his father never granted him permission to attend any party"
     "Be it christmas or any of his friends birthday"
-    "His father always told him that he will be allowed to go out with his friends if he score more thn 95% marks in his boards examination"
+    "His father always told him that he will be allowed to go out with his friends only if he score more than 95%% marks in his boards examination"
     "but this poor boy wasn't aware of the real world"
     "He didn't know the hardships he would have to face after his result"
 
@@ -28,10 +47,12 @@ label start:
     
     "Days and days passed, his friends used to call him to play with them."
     "But everytime the weight of his parents expectation stopped him. "
-    "He kept on studying and studying... "
-    "With every passing day his started feeling anxious about the exams approaching"
-
     scene bg study desk
+    "He kept on studying and studying... "
+
+    "With every passing day he started feeling anxious about the exams approaching"
+
+    scene bg kabir room
     "As the exmas got closer he was starting to lose his patience "
     "But he trusted his hardwork, how much he was scoring over the last few mock exams"
     show k
@@ -52,11 +73,11 @@ label start:
     f "But remember i dont care about how hard you worked, all what matters to me are the marks"
     f "You still remember the time Mr.Verma's son scored more marks than you in 7th grade? and how they flaunted in front of us?"
     k "But dad it was 7th grade, this is my 10th standard's boards exam "
-    f "I don't care, you have to score atleast a 95% to even think about what you want otherwise anything less than that makes you grounded"
+    f "I don't care, you have to score atleast a 95%% to even think about what you want otherwise anything less than that makes you grounded"
     f "Also after you're done with your boards i will get you enrolled in the same JEE coaching from where MR.Singh's son studied.."
     k "B-B-But dad do you even care about me? about how i feel ?"
     m "Yes honey,your dad really loves you he just doesnt know how to express his feelings"
-    f "can you both do this after his exams?? he i salready late for his exams"
+    f "can you both do this after his exams?? he is already late for his exams"
     
     
     hide f
