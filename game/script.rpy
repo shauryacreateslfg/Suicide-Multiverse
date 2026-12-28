@@ -12,21 +12,42 @@ define m = Character("Mother")
 
 label start:
     scene bg christmas
-    "One christmas night while everybody out was partying(huss huss huss huss) "
-    scene bg room
+    "One christmas night while everybody out was partying"
+    scene bg study desk
     "A boy was studying hard for his 10th Boards"
-    "The parties attracted him, but he was working on his parents expectations"
-    scene bg normal backg
+    "Nearly all his friends invited him "
+    "The parties attracted him too"
+    "But his father never granted him permission to attend any party"
+    "Be it christmas or any of his friends birthday"
+    "His father always told him that he will be allowed to go out with his friends if he score more thn 95% marks in his boards examination"
+    "but this poor boy wasn't aware of the real world"
+    "He didn't know the hardships he would have to face after his result"
+    
+
+    scene bg house
+    
     "Days and days passed, his friends used to call him to play with them."
     "But everytime the weight of his parents expectation stopped him. "
-    "He kept on studying and studying..... "
-    scene living room 
+    "He kept on studying and studying... "
+    "With every passing day his started feeling anxious about the exams approaching"
+
+    scene bg study desk
+    "As the exmas got closer he was starting to lose his patience "
+    "But he trusted his hardwork, how much he was scoring over the last few mock exams"
+    show k
+    k "Why do i feel like i have studied nothing, why am i still so stressed"
+    k "my mentor told me to get a good sleep before exam but i am just too stressed to even sleep"
+    k "I just hope i don't ruin my parents expectations in tomorrow's exam"
+    hide k
+    scene bg living room
+    "The day of his board exam"
+
     show k
     show f
     show m
-    "Then finally the day of his board exam came."
+    
     k "Mom and dad i feel really stressed if i will even do good in this exam"
-    m "Don't worry son you will score ecellent marks! "
+    m "Don't worry son you will score excellent marks! "
     m "I have seen your hardwork,I know how hard you have studied."
     f "I dont really care about any of this"
     f "I just want good marks from you, so that i can show them to my friends."
@@ -35,6 +56,13 @@ label start:
     f "Hmm yea I do"
     m "Yes honey,your dad really loves you he just doesnt know how to express his feelings"
     f "Okay now it's getting late,You dont want to be late on your first board exam."
+    
+    hide f
+    hide k
+    hide m 
+    scene bg exam hall
+
+
 
   
     
