@@ -28,7 +28,7 @@ image bg study desk:
 define k = Character("Kabir")
 define f = Character("Father")
 define m = Character("Mother")
-
+define a = Character("Aarav")
 
 # The game starts here.
 label start:
@@ -47,9 +47,9 @@ label start:
 
 
 label christmas_night:
-    scene bg christmas
-    "One christmas night while everybody out was partying"
-    scene bg study desk
+    scene bg christmas with fade 
+    "One christmas night while everybody out was partying..."
+    scene bg study desk with dissolve
     "A boy was studying hard for his 10th Boards"
     "Nearly all his friends invited him "
     "The parties attracted him too"
@@ -58,9 +58,33 @@ label christmas_night:
     "His father always told him that he will be allowed to go out with his friends only if he score more than 95%% marks in his boards examination"
     "but this poor boy wasn't aware of the real world"
     "He didn't know the hardships he would have to face after his result"
+    jump first_call
 
+default stress = 25
+default study = 0
+default friendship = 55
+default bond_mom = 45
+default bond_dad = 30
+init python:
+    def change(stat, amount):
+        value= max(0, min(100, getattr(store, stat) + amount))
+        setattr(store, stat, value)
 
-    scene bg house
+screen stats_hud():
+    frame:
+        xalign 0.99
+        yalign 0.02
+        padding (20,15)
+        vbox:
+            spacing 6 
+            for label_text, value in [("Stress", stress),("Preparation",study),("Aarav",friendship),("Mom", bond_mom),("Dad", bond_dad)]:
+                hbox:
+                    spacing 12 
+                    text label_text size 22 min_width 160
+                    bar value value range 100 xsize 180 ysize 18 yalign 0.5
+
+label days_pass:
+    scene bg house with dissolve 
     
     "Days and days passed, his friends used to call him to play with them."
     "But everytime the weight of his parents expectation stopped him. "
