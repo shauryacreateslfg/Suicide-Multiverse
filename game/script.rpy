@@ -82,16 +82,43 @@ screen stats_hud():
                     spacing 12 
                     text label_text size 22 min_width 160
                     bar value value range 100 xsize 180 ysize 18 yalign 0.5
+label first_call:
+    show screen stats_hud
+    a"broo!! the party is fire you should've come, everyone is asking about you"
+    menu:
+        "'I want to but dad wont let me'":
+            a "Fine, i will save you a slice from the cake, but it will be stale"
+            $ change("friendship",10)
+        "Ask dad one more time":
+            f "First score above 95, then we'll see "
+            $ change("stress", 10)
+            $ change("bond_dad", -5)
+        "SWitch the phone off":
+            $ change("study", 8)
+            $ change("friendship", -10)
+
+    jump days_pass
+
+default dream =""
+define think = Character("Kabir",what_italic=True, what_prefix="(", what_suffix=")")
 
 label days_pass:
     scene bg house with dissolve 
     
     "Days and days passed, his friends used to call him to play with them."
     "But everytime the weight of his parents expectation stopped him. "
-    scene bg study desk
+    scene bg study desk with dissolve
     "He kept on studying and studying... "
 
-    "With every passing day he started feeling anxious about the exams approaching"
+    "With every passing day he started feeling anxious about the
+    approaching exams"
+    "One night, he opened the last page of his notebook"
+
+    $ dream = renpy.input("One thing I want to do when all this is over:", length=60).strip()
+    if not dream:
+        $ dream ="learn to play the guitar"
+    think "[dream]. Someday."
+    jump night_before
 
     scene bg kabir room
     "As the exmas got closer he was starting to lose his patience "
