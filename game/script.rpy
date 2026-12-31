@@ -1,4 +1,7 @@
-﻿image bg christmas:
+﻿image black = Solid("#000000")
+default gentle = False
+
+image bg christmas:
     "bg christmas.jpg"
     xysize(1920, 1080)
 
@@ -28,8 +31,22 @@ define m = Character("Mother")
 
 
 # The game starts here.
-
 label start:
+    scene black
+    "This is a story of a boy named kabir"
+    "He deals with exams and his parents expectations "
+    menu :
+        "how should the kabir's hardest phase be told?"
+        "Full story ":
+            $ gentle= False
+        "Gentle version":
+            $ gentle= True 
+        jump christmas_night
+
+
+
+
+label christmas_night:
     scene bg christmas
     "One christmas night while everybody out was partying"
     scene bg study desk
