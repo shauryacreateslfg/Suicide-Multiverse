@@ -419,6 +419,37 @@ label mock_test:
             $ change("stress", 8)
     return
 
+label class11_november:
+    scene black with dissolve 
+    "Class 11, Noevember"
+    scene bg house with dissolve
+    show k at center
+    show m at right 
+    show f at left 
+    "It was Kabir's birthday"
+    m "Happy birthday beta! I made halwa for you."
+    f "Happy brithday, but dont forget you have a mock today"
+    menu:
+        "Ask dad for one outing with Aarav":
+            f "One hour, not even a single minute more."
+            a "One hour?? Then we will eat cake very fast."
+            $ change("friendship",12)
+            $ change("stress", -8)
+            $ change("bond_dad", 5)
+
+        "Celebrate at home with mom":
+            m "Make a wish."
+            think "[dream]."
+            $ change("bond_mom", 10)
+            $ change("stress", -5)
+        
+        "Treat it like a normal day":
+            $ change("study", 4)
+            $ change("stress", 8)
+
+    call mock_test
+
+
 
 
 
