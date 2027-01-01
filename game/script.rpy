@@ -114,27 +114,39 @@ label days_pass:
     approaching exams"
     "One night, he opened the last page of his notebook"
 
-    $ dream = renpy.input("One thing I want to do when all this is over:", length=60).strip()
+    $ dream = renpy.input("One thing I want to do when all this is over: ", length=60).strip()
     if not dream:
         $ dream ="learn to play the guitar"
     think "[dream]. Someday."
     jump night_before
 
-    scene bg kabir room
-    "As the exmas got closer he was starting to lose his patience "
+label night_before:
+    
+    scene bg kabir room with fade
+    "As the exams got closer he was starting to lose his patience "
     "But he trusted his hardwork, how much he was scoring over the last few mock exams"
     show k
     k "Why do i feel like i have studied nothing, why am i still so stressed"
     k "my mentor told me to get a good sleep before exam but i am just too stressed to even sleep"
     k "I just hope i don't ruin my parents expectations in tomorrow's exam"
+    menu:
+        "Sleep":
+            $ change("stress", -15)
+            $ change("study", 5)
+        "Revise until 4 AM":
+            $ change("stress", 15)
+            $ change("study", 10)
+        "Call Aarav":
+            a "Youre scared, not stupid. Go sleep"
+            $ change("stress", -10)
+            $ change("friendship", 8)
     hide k
-    scene bg living room
+    label exam_morning:
+    scene bg living room with dissolve
     "The day of his board exam"
-
     show k at centre
     show f at left
     show m at right
-    
     k "Mom and dad i feel really stressed if i will even do good in this exam"
     m "Don't worry son you will score excellent marks! "
     m "I have seen your hardwork,I know how hard you have studied."
@@ -142,7 +154,7 @@ label days_pass:
     f "You still remember the time Mr.Verma's son scored more marks than you in 7th grade? and how they flaunted in front of us?"
     k "But dad it was 7th grade, this is my 10th standard's boards exam "
     f "I don't care, you have to score atleast a 95%% to even think about what you want otherwise anything less than that makes you grounded"
-    f "Also after you're done with your boards i will get you enrolled in the same JEE coaching from where MR.Singh's son studied.."
+    f "Also after you're done with your boards i will get you enrol in the same JEE coaching from where MR.Singh's son studied.."
     k "B-B-But dad do you even care about me? about how i feel ?"
     m "Yes honey,your dad really loves you he just doesnt know how to express his feelings"
     f "can you both do this after his exams?? he is already late for his exams"
@@ -206,6 +218,26 @@ label days_pass:
                 $ change("stress", 8)
             "'Okay dad'":
                 $ change("bond_dad", 8)
+
+        jump aarav_deal
+
+        default promised_aarav = False
+
+        label aarav_deal:
+            scene bg house with dissolve
+            a "I took commerce, my dad wasn't satisfied with my decision but this is where my interest lied"
+            a "Also Kabir promise me, we'll play cricket for one hour every sunday, it's our deal. okay??"
+
+            menu:
+                "'Promise.'":
+                    $ promised_aarav = True
+                    $ change("Friendship", 10)
+
+                "'i can't promise that.'":
+                    a "...Okay, but the deal doesnt expire"
+                    $ change("friendship", -8)
+
+            
 
 
 
