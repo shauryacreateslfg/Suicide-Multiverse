@@ -154,7 +154,7 @@ label days_pass:
 
         "'Dad atleast say all the best.'":
             "His father kept quiet for some time"
-            f"A-All the best."
+            f "A-All the best."
             $ change("bond_dad", 10)
         
         "Leave without saying anything":
@@ -196,7 +196,7 @@ label days_pass:
         menu:
             "'B-but dad that was your savings.'":
                 f "You dont have to worry about the money, just worry about you rank."
-                think"Great, now i will have to worry about both ;)"
+                think "Great, now i will have to worry about both ;)"
                 $ change("stress", 8 )
                 $ change("bond_dad",5 )
 
