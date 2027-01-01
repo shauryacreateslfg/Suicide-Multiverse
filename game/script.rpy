@@ -46,9 +46,6 @@ label start:
             $ gentle= True 
     jump christmas_night
 
-
-
-
 label christmas_night:
     scene bg christmas with fade 
     "One christmas night while everybody out was partying..."
@@ -68,6 +65,11 @@ default study = 0
 default friendship = 55
 default bond_mom = 45
 default bond_dad = 30
+default met_meera = False
+default meera = 0
+default dating = False
+default distraction = False
+
 init python:
     def change(stat, amount):
         value= max(0, min(100, getattr(store, stat) + amount))
@@ -80,10 +82,14 @@ screen stats_hud():
         padding (20,15)
         vbox:
             spacing 6 
-            for label_text, value in [("Stress", stress),("Preparation",study),("Aarav",friendship),("Mom", bond_mom),("Dad", bond_dad)]:
+            $ rows = [("Stress", stress),("Preparation",study),("Aarav",friendship),("Mom", bond_mom),("Dad", bond_dad)]
+            if met_meera:
+                $ rows.append(("Meera",meera))
+            for label_text, value in rows:
                 hbox:
                     spacing 12 
                     text label_text size 22 min_width 160
+                    text str(value) size 22 min_width 45
                     bar value value range 100 xsize 180 ysize 18 yalign 0.5
 label first_call:
     show screen stats_hud
@@ -272,6 +278,45 @@ label study_time:
             $ change("friendship",10)
             $ change("stress", -10)
 
+    if dating:
+        call meera_time
+    return
+label meera_time:
+    $ change("study",-2)
+    "His phone buzzes"
+    "He checks who is it?"
+    "It's Meera"
+    "He smile"
+    menu:
+        "Talk till 3 AM":
+            $ change("study", -6)
+            $ change("stress", 5)
+            $ change("meera",10)
+            $ distraction += 2
+            "He opened the book and read the same line ten times, with a smile on his face"
+        
+        "Study together on call":
+            $ change("study", 1)
+            $ change("stress",-5)
+            $ change("meera", 5)
+            $ distraction += 1
+            "Productively studied for less than half the time they were on call, HALF..."
+
+        "'Not today, I have a test'":
+            $ change("study", 3)
+            $ change("meera", -10)
+        
+        "Break up with her":
+            $ dating = False
+            $ meera = 0
+            $ change("stress", 15)
+            $ change("study", -4)
+            "He said it was for his studies, but he couldnt study for a week"
+
+    if dating and meera < 30:
+        $ dating = False
+        $ change("stress", 12)
+        "Meera said, 'You dont even have time for me.' And just like that it was over"
     return
 
 screen timed_choice(question, options, seconds):
@@ -308,5 +353,7 @@ label class11_september:
         "One match became 8 matches, and then it became a habit of every single night"
         $ change("study", -4)
         $ change("stress", 8)
+    
+    
 
     return
