@@ -146,11 +146,25 @@ label days_pass:
     k "B-B-But dad do you even care about me? about how i feel ?"
     m "Yes honey,your dad really loves you he just doesnt know how to express his feelings"
     f "can you both do this after his exams?? he is already late for his exams"
-    
+
+    menu:
+        "Hug mom before leaving":
+            $ change("bond_mom", 10)
+            $ change("stress", -5)
+
+        "'Dad atleast say all the best.'":
+            "His father kept quiet for some time"
+            f"A-All the best."
+            $ change("bond_dad", 10)
+        
+        "Leave without saying anything":
+            $ change("stress", 10)
     
     hide f
     hide k
     hide m 
+
+    jump board_exam
     scene bg exam hall
 
 
