@@ -41,7 +41,7 @@ label start:
             $ gentle= False
         "Gentle version":
             $ gentle= True 
-        jump christmas_night
+    jump christmas_night
 
 
 
@@ -131,9 +131,9 @@ label days_pass:
     scene bg living room
     "The day of his board exam"
 
-    show k
-    show f
-    show m
+    show k at centre
+    show f at left
+    show m at right
     
     k "Mom and dad i feel really stressed if i will even do good in this exam"
     m "Don't worry son you will score excellent marks! "
@@ -176,38 +176,38 @@ label days_pass:
         else:
             $ score10 = 92.6
 
-        scene bg living room with with fade
+        scene bg living room with fade
         "Result day. The website crahsed two times"
         "Then it showed"
         "[score10:.1f]%%"
         if score10 >=95:
-            f"Good. This is what will happen if you listen me more"
-            f"Now you have do perform the same way on JEE."
+            f "Good. This is what will happen if you listen me more"
+            f "Now you have do perform the same way on JEE."
             think "He couldn't be satisfied from me for even a day"
             
         else:
-            f"What?? only this much ?? Mr.Singh's son got 97."
+            f "What?? only this much ?? Mr.Singh's son got 97."
             think "It is a good score,why is he making me feel like i am a failure"
             $ change("stress", 12)
 
-        m"I am distributing sweets to the whole colony!!"
-        f"Coaching starts monday, I have paid the full fees for two years"
+        m "I am distributing sweets to the whole colony!!"
+        f "Coaching starts monday, I have paid the full fees for two years"
         "Kabir saw that his father had broken his FD to pay it"
         menu:
             "'B-but dad that was your savings.'":
-                f"You dont have to worry about the money, just worry about you rank."
+                f "You dont have to worry about the money, just worry about you rank."
                 think"Great, now i will have to worry about both ;)"
                 $ change("stress", 8 )
                 $ change("bond_dad",5 )
 
             "'Did you even ask me if i wanted to do JEE?'":
-                f"What is there to ask? what else will you do?"
+                f "What is there to ask? what else will you do?"
                 $ change("bond_dad", -10)
                 $ change("stress", 8)
             "'Okay dad'":
                 $ change("bond_dad", 8)
 
-                
+
 
   
     
