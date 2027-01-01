@@ -25,12 +25,15 @@ image bg study desk:
     "bg study desk.jpg"
     xysize(1920,1080)
 
+image bg coaching:
+    "bg coaching.jpg"
+    xysize(1920,1080)
+
 define k = Character("Kabir")
 define f = Character("Father")
 define m = Character("Mother")
 define a = Character("Aarav")
 
-# The game starts here.
 label start:
     scene black
     "This is a story of a boy named kabir"
@@ -237,7 +240,56 @@ label night_before:
                     a "...Okay, but the deal doesnt expire"
                     $ change("friendship", -8)
 
+            jump class11_june
+
+label class11_june:
+    scene black with dissolve
+    "Class 11, JUNE"
+    call study_time
+    scene bg coaching
+    "As soon as he entered, he saw two hundred students in his class"
+    "A rank list which held everyone's ranks and marks for the latest weekly mock, updated every Tuesday."
+    "In class 10th he was the topper, but here was behind 100 students in the list"
+    think "I don't stand anywhere , everyone here was the topper"
+    $ change("stress", 6)
+    jump class11_september
+
+label study_time:
+    scene bg study desk with dissolve
+    menu:
+        "How do you want kabir to study for this stretch?"
+        "Lock in: solve every module without break whole night":
+            $ change("study", 8)
+            $ change("stress", 10)
+            $ change("friendship", -6)
+        "Steady: study, sleep, repeat":
+            $ change("study",6)
+            $ change("stress", 1)
+        "One reel, then study":
+            "It's already 2:48 by now, and the module is still on page one"
+            $ change("stress", 9)
+        "Play cricket with Aarav":
+            $ change("friendship",10)
+            $ change("stress", -10)
+
+    return
+
+screen timed_choice(question, options, seconds):
+    modal True
+    frame:
+        xalign 0.5
+        yalign 0.4
+        padding(40,30)
+        vbox:
+            spacing 18
+            text questions xalign 0.5
+            for option_text, result in options:
+                textbutton option_text action Return(result) xalign 0.5
+            bar value AnimatedValue(0,seconds,seconds , seconds) xsize 600
+            timer seconds action Return("timeout")
+
             
+
 
 
 
