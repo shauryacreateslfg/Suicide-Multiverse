@@ -357,69 +357,70 @@ label class11_september:
 
     jump class11_november
 
-    define question_bank = [
-        ("Roots of 5x+10=0?", "-2", "1","2"),
-        ("Moles in 36g of water?","2","18","0.5"),
-        ("Derivative of 3x?","3","x","0"),
-        ("Kinetic energy of 2 kg moving at 3 m/s?","9 J","6 J","18 J"),
-        ("pH of 0.001 M HCl?","3","1","11"),
-        ("Integral of 2x from 0 to 3?","9","6","3"),
-    ]
+define question_bank = [
+    ("Roots of 5x+10=0?", "-2", "1","2"),
+    ("Moles in 36g of water?","2","18","0.5"),
+    ("Derivative of 3x?","3","x","0"),
+    ("Kinetic energy of 2 kg moving at 3 m/s?","9 J","6 J","18 J"),
+    ("pH of 0.001 M HCl?","3","1","11"),
+    ("Integral of 2x from 0 to 3?","9","6","3"),
+]
 
-    default mock_history = []
-    default lies = 0
+default mock_history = []
+default lies = 0
 
-    label mock_test:
-        scene bg_coaching
-        show k at center
-        "Mock test day"
-        "Kabir couldnt remember anything but what his teacher told him."
-        "More stress means less time."
-        
-        $ questions = renpy.random.sample(question_bank,3)
-        $ limit = max(7, 16 - stress// 10)
-        $ score = 0
-        $ number = 0
-        while number<3:
-            $ question, correct, wrong1, wrong2 = questions[number]
-            $ options = [(correct,"right"), (wrong1,"one"),(wrong2,"two")]
-            $ renpy.random.shuffle(options)
-            call screen timed_choice(question, options, limit)
-            if _return =="right":
-                $ score +=1
-            $ number += 1
-
-        $ mock_history.append(score)
-        $ history_text = ", ".join(str(x) for x in mock_history)
-        "You got [score] out of 3"
-        "All your mocks till now: [history_text]"
-        if len(mock_history)>1:
-            if mock_history[-1] > mock_history[-2]:
-                "Better than last time"
-            elif mock_history[-1] < mock_history[-2]:
-                "Worse than last time"
-                $ change("stress",5)
-        $ change("study", score * 2)
-        scene bg living room
-        show k at left 
-        show f at right 
-        f "How much did you score in the mock?"
-        menu:
-            "Tell the truth":
-                if score == 3:
-                    f "Hmm,good."
-                    $ change("bond_dad", 10)
-                else:
-                    f "For this I broke my FD?"
-                    $ change("stress",10)
-            "'My rank has improved dad'":
-                f "Very good! I will tell this to your local"
-                think "Now I have to keep lying"
-                $ lies += 1
-                $ change("stress", 8)
-        return
+label mock_test:
+    scene bg_coaching
+    show k at center
+    "Mock test day"
+    "Kabir couldnt remember anything but what his teacher told him."
+    "More stress means less time."
     
-    
-    
+    $ questions = renpy.random.sample(question_bank,3)
+    $ limit = max(7, 16 - stress// 10)
+    $ score = 0
+    $ number = 0
+    while number<3:
+        $ question, correct, wrong1, wrong2 = questions[number]
+        $ options = [(correct,"right"), (wrong1,"one"),(wrong2,"two")]
+        $ renpy.random.shuffle(options)
+        call screen timed_choice(question, options, limit)
+        if _return =="right":
+            $ score +=1
+        $ number += 1
 
+    $ mock_history.append(score)
+    $ history_text = ", ".join(str(x) for x in mock_history)
+    "You got [score] out of 3"
+    "All your mocks till now: [history_text]"
+    if len(mock_history)>1:
+        if mock_history[-1] > mock_history[-2]:
+            "Better than last time"
+        elif mock_history[-1] < mock_history[-2]:
+            "Worse than last time"
+            $ change("stress",5)
+    $ change("study", score * 2)
+    scene bg living room
+    show k at left 
+    show f at right 
+    f "How much did you score in the mock?"
+    menu:
+        "Tell the truth":
+            if score == 3:
+                f "Hmm,good."
+                $ change("bond_dad", 10)
+            else:
+                f "For this I broke my FD?"
+                $ change("stress",10)
+        "'My rank has improved dad'":
+            f "Very good! I will tell this to your local"
+            think "Now I have to keep lying"
+            $ lies += 1
+            $ change("stress", 8)
     return
+
+
+
+
+
+return
