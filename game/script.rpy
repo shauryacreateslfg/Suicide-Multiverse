@@ -475,6 +475,47 @@ label class11_december:
             $ change("friendship", -10)
             $ change("study",4)
 
+    scene bg coaching with fade
+    show mee
+    $ met_meera = True
+    "In coaching, a girl from his batch asks for his physics notes"
+    mee "Your handwriting is so bad. Still, can I take these?"
+    "Her name was Meera. After that day he started looking for her in every class."
+    menu:
+        "Start talking to her":
+            $ change("meera", 45)
+            $ change("stress", -5)
+            call meera_question
+        
+        "Only give notes and focus on studies":
+            think "Not now, Maybe after JEE."
+            $ change("study",4)
+    jump class11_march
+
+label meera_question:
+    "Many days they shared lunch and doubts"
+    "One evening Aarav asked about her."
+    a "You like her na? So what are you going to do?"
+    menu:
+        "Ask Meera out":
+            mee "Well tbh I too had feelings for you but couldnt gather the courage to let you know.."
+            k "Yay. since, you reciprocate the same feelings ig we are good to go"
+            k "Are we?"
+            mee "Hehe, yess but my exams are also important okayy?"
+            k "Yess Meeraa."
+            $ dating = True
+            $ change("meera", 20)
+            $ change("friendship", -5)
+        
+        "Stay good friends":
+            think "This is also nice."
+            $ change("stress", -5)
+
+        "keep distance and study":
+            $ change("meera", -45)
+            $ change("study", 5)
+            $ change("stress", 5)
+    return
         
 
 return
