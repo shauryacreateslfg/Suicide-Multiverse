@@ -240,7 +240,7 @@ label night_before:
             menu:
                 "'Promise.'":
                     $ promised_aarav = True
-                    $ change("Friendship", 10)
+                    $ change("friendship", 10)
 
                 "'i can't promise that.'":
                     a "...Okay, but the deal doesnt expire"
@@ -353,6 +353,40 @@ label class11_september:
         "One match became 8 matches, and then it became a habit of every single night"
         $ change("study", -4)
         $ change("stress", 8)
+
+    jump class11_november
+
+    define question_bank = [
+        ("Roots of 5x+10=0?", "-2", "1","2"),
+        ("Moles in 36g of water?","2","18","0.5"),
+        ("Derivative of 3x?","3","x","0"),
+        ("Kinetic energy of 2 kg moving at 3 m/s?","9 J","6 J","18 J"),
+        ("pH of 0.001 M HCl?","3","1","11"),
+        ("Integral of 2x from 0 to 3?","9","6","3"),
+    ]
+
+    default mock_history = []
+    default lies = 0
+
+    label mock_test:
+        scene bg_coaching
+        show k at center
+        "Mock test day"
+        "Kabir couldnt remember anything but what his teacher told him."
+        "More stress means less time."
+        
+        $ questions = renpy.random.sample(question_bank,3)
+        $ limit = max(7, 16 - stress// 10)
+        $ score = 0
+        $ number = 0
+        while number<3:
+            $ question, correct, wrong1, wrong2 = questions[number]
+            $ options = [(correct,"right"), (wrong1,"one"),(wrong2,"two")]
+            $ renpy.random.shuffle(options)
+            call screen timed_choice(question, options, limit)
+            if _return =="right":
+                $ score +=1
+            $ number += 1
     
     
 
