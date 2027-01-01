@@ -102,7 +102,7 @@ label first_call:
             f "First score above 95, then we'll see "
             $ change("stress", 10)
             $ change("bond_dad", -5)
-        "SWitch the phone off":
+        "Switch the phone off":
             $ change("study", 8)
             $ change("friendship", -10)
 
@@ -203,7 +203,7 @@ label night_before:
         "[score10:.1f]%%"
         if score10 >=95:
             f "Good. This is what will happen if you listen me more"
-            f "Now you have do perform the same way on JEE."
+            f "Now you have to perform the same way in JEE."
             think "He couldn't be satisfied from me for even a day"
             
         else:
@@ -213,7 +213,7 @@ label night_before:
 
         m "I am distributing sweets to the whole colony!!"
         f "Coaching starts monday, I have paid the full fees for two years"
-        "Kabir saw that his father had broken his FD to pay it"
+        "Kabir saw that his father broke his FD to pay it"
         menu:
             "'B-but dad that was your savings.'":
                 f "You dont have to worry about the money, just worry about you rank."
@@ -251,13 +251,13 @@ label night_before:
 label class11_june:
     scene black with dissolve
     "Class 11, JUNE"
-    call study_time
     scene bg coaching
     "As soon as he entered, he saw two hundred students in his class"
     "A rank list which held everyone's ranks and marks for the latest weekly mock, updated every Tuesday."
     "In class 10th he was the topper, but here was behind 100 students in the list"
     think "I don't stand anywhere , everyone here was the topper"
     $ change("stress", 6)
+    call study_time
     jump class11_september
 
 label study_time:
@@ -281,6 +281,7 @@ label study_time:
     if dating:
         call meera_time
     return
+
 label meera_time:
     $ change("study",-2)
     "His phone buzzes"
@@ -387,6 +388,37 @@ label class11_september:
             if _return =="right":
                 $ score +=1
             $ number += 1
+
+        $ mock_history.append(score)
+        $ history_text = ", ".join(str(x) for x in mock_history)
+        "You got [score] out of 3"
+        "All your mocks till now: [history_text]"
+        if len(mock_history)>1:
+            if mock_history[-1] > mock_history[-2]:
+                "Better than last time"
+            elif mock_history[-1] < mock_history[-2]:
+                "Worse than last time"
+                $ change("stress",5)
+        $ change("study", score * 2)
+        scene bg living room
+        show k at left 
+        show f at right 
+        f "How much did you score in the mock?"
+        menu:
+            "Tell the truth":
+                if score == 3:
+                    f "Hmm,good."
+                    $ change("bond_dad", 10)
+                else:
+                    f "For this I broke my FD?"
+                    $ change("stress",10)
+            "'My rank has improved dad'":
+                f "Very good! I will tell this to your local"
+                think "Now I have to keep lying"
+                $ lies += 1
+                $ change("stress", 8)
+        return
+    
     
     
 
