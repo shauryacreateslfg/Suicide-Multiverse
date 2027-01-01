@@ -448,10 +448,33 @@ label class11_november:
             $ change("stress", 8)
 
     call mock_test
+    jump class11_december
 
+define mee = Character("Meera")
 
+label class11_december:
+    scene black with dissolve
+    "Class 11, December"
+    call study_time
+    scene bg christmas
+    show k at left 
+    show a at right 
 
+    "An year has already passed"
+    "It was christmas again"
+    a "Broo your father is in the market, please come for one hour only"
+    menu:
+        "Go with Aarav":
+            "They ate cake sitting on the footpath and kabir laughed, after a very long time"
+            $ change("friendship", 15)
+            $ change("stress",-15)
+            $ lies += 1
+        "Say no":
+            a "Bro youre a human not a machine, you deserve a break"
+            k "I know Aarav but 11th is already about to over, I have a lot of backlogs i cant really afford an outing"
+            $ change("friendship", -10)
+            $ change("study",4)
 
-
+        
 
 return
