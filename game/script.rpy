@@ -147,7 +147,7 @@ label night_before:
     label exam_morning:
     scene bg living room with dissolve
     "The day of his board exam"
-    show k at centre
+    show k at center
     show f at left
     show m at right
     k "Mom and dad i feel really stressed if i will even do good in this exam"
@@ -288,22 +288,25 @@ screen timed_choice(question, options, seconds):
             bar value AnimatedValue(0,seconds,seconds , seconds) xsize 600
             timer seconds action Return("timeout")
 
-            
-
-
-
-
-  
-    
-
-    # This shows a character sprite. A placeholder is used, but you can
-    # replace it by adding a file named "eileen happy.png" to the images
-    # directory.
-
-    
-
-    # These display lines of dialogue.
-
-    # This ends the game.
+label class11_september:
+    scene black with dissolve
+    "class 11th, September"
+    "He has his mid terms this month "
+    call study_time
+    scene bg kabir room
+    show k at center
+    "He got a new phone"
+    "Dad promised him this was only for online classes"
+    k "Only for online classes, as I promised dad"
+    "His friends started texting him"
+    "Brooo, you are missing on so much, the squad's ready, come join fast we are waiting for you"
+    call screen timed_choice("Friends are waiting online.Join??",[("Just one match","join"),("Keep the phone outside the room on silent","away")],6)
+    if _return =="away":
+        "It was very difficult but he did it for his parents"
+        $ change("study", 5)
+    else:
+        "One match became 8 matches, and then it became a habit of every single night"
+        $ change("study", -4)
+        $ change("stress", 8)
 
     return
