@@ -540,6 +540,35 @@ label class11_march:
         $ change("stress", 10)
         $ change("bond_dad", -5)
 
-    
+    jump the_message
 
-return
+default cheated = False
+
+label the_message:
+    scene black with dissolve 
+    "Class 12, April"
+    scene bg coaching with fade
+    show k at center
+    "A notice was on the wall"
+    "Next sunday there will be a ranking test."
+    "Top 30 students go to the SRG batch, rest go to batch C"
+    f "SRG batch and nothing else, I dont want to hear any other word."
+    scene bg kabir room with dissolve
+    "Saturday 11:53 PM, a message came from an unknown number"
+    "SRG MOCK-1."
+    "'Tomorrow's full paper, Open it or dont, nobody will know.'"
+    think "Who is this? How does he even have my number?"
+    call screen timed_choice("The file is downloading...",[("Open it", "open"),("Delete it", "delete"),("Call Aarav first","aarav")],8)
+    if  _return =="aarav":
+        a "If you open it, that rank isnt yours, and then your dad will want it every time."
+        menu:
+            "'You're right bro, I am deleting it'":
+                $ change("friendship", 10)
+                $ change("stress",2)
+            
+            "'I know bro but you dont have a dad like mine,I have to do this.'":
+                $ change("friendship", -10)
+                $ change("stress",-2)
+
+            
+                
