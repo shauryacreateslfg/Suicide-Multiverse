@@ -729,7 +729,7 @@ label class12_november:
     show m at right 
     "Then came the relatives for Kabir's birthday "
     "Before even drinking the tea the asked which IIT and branch?"
-    f "CSE of course, His mocks ar egoing excellent. "
+    f "CSE of course, His mocks are going excellent. "
     if lies >0 :
         think "He is saying this just because i lied to him"
         $ change("stress", 8)
@@ -741,6 +741,53 @@ label class12_november:
             m "It's okay even if he isnt sure, he'll figure it out by time"
             $ change("bond_mom", 8)
             $ change("bond_dad", -5)
+
+    jump the_sender
+
+define r = Character("Rohan")
+
+label the_sender:
+    scene black with dissolve 
+    "Class 12, December"
+    scene bg stairs with fade
+    show k at left 
+    show r at right 
+    "Rohan was the boy who always sat alone on the last bench."
+    "But today , he was sitting on teh stairs with his bag."
+    r "You still remember that message you got in April? "
+    k "What message?"
+    r "The paper leak one?"
+    k "Oh, yeah yeah"
+    k "What happened?"
+    k "Why are you asking about it?"
+    r "Actually it was me, who sent that message"
+    k "You??"
+    k "Why the hell did you it?"
+    if cheated:
+        r "My father wanted rank one, I thought if i was the only one who cheated i will be caught, that is why i intentionally messaged other students"
+    else:
+        r "but you didnt even open it, I kept thinking why you didnt open it"
+        r "If I were you I would've opened it"
+    
+    r "Now my dad has even stopped talking to me" 
+    r "I am leaving the coaching today."
+    menu:
+        "Sit with him":
+            "They sat on the stairs for 1 hour and missed a whole class,both of them needed it."
+            k "Tell someone at home bro, or tell me."
+            k "Dont keep it in yourself"
+            think "If i can say it to him why cant I do it myself?"
+            $ change("stress",-8)
+        "'You almost ruined my life'":
+            r "Yes, sorry."
+            "He went, Kabir was angry, but he couldnt forget that face."
+            $ change("stress", 8) 
+
+    jump father_shoes:
+label father_shoes:
+    scene bg living room with dissolve
+    show k at center
+    "That evening k"
     
 
 
