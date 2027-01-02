@@ -686,4 +686,33 @@ label class12_sunday:
             think "Why didnt he say anything, is he upset?"
             $ change("friendship",-10)
             $ change("study",5)
-            
+    
+    jump class12_september
+
+label class12_september:
+    scene black with dissolve
+    "Class 12, September"
+    call study_time
+    call mock_test
+    jump class12_diwali
+
+label class12_diwali:
+    scene black with dissolve
+    "Class 12, October. Diwali."
+    scene bg study desk with fade 
+    show k at center 
+    "The whole colony was full of lights,kids were burning crackers, his window was closed so that the noise does not distract him. "
+    "His mother kept one diya on his study table without saying anything..."
+    show m at right 
+    menu:
+        "Light it with her on the balcony":
+            m "When you were small you used to hold my saree and light crackers. "
+            k "I still get scared mom , only the things have changed."
+            "She didnt say anything, she just kept her hand on his head."
+            $ change("bond_mom", 12)
+            $ change("stress", -10)
+
+        "Keep solving questions":
+            "The diya burnt alone till the oil got over."
+            $ change("study", 5)
+            $ change("stress",8)
