@@ -565,10 +565,31 @@ label the_message:
             "'You're right bro, I am deleting it'":
                 $ change("friendship", 10)
                 $ change("stress",2)
-            
+                jump cheat_result
             "'I know bro but you dont have a dad like mine,I have to do this.'":
                 $ change("friendship", -10)
                 $ change("stress",-2)
+                jump honest_result
 
-            
-                
+    elif _return == "open":
+        jump cheat_result 
+    else:
+        jump honest_result
+
+label honest_result:
+    scene bg coaching with fade
+    show k at center
+    "He wrote the test with only what he remembered"
+    "Results came"
+    "Rank 64, Batch C"
+    scene bg living room with dissolve
+    show f at left 
+    f "Batch C?? What will I say to Mr.singh? "
+    $ change("stress",12)
+    $ change("bond_dad", -8)
+    "Two weeks later the coaching found out about the leak, twelve students were called with their parents."
+    "That night his dad stood at Kabir's door for a long time."
+    f "...Atleast my son is not a cheater. "
+    $ change("bond_dad", 15)
+    think "It's the best thing he has said this year "
+    
