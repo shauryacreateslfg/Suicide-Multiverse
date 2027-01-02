@@ -787,7 +787,20 @@ label the_sender:
 label father_shoes:
     scene bg living room with dissolve
     show k at center
-    "That evening k"
+    "That evening Kabir saw his father's office shoes near the door."
+    "The sole was open."
+    "His father had stuck it iwth glue"
+    "The new coaching modules had come the same day."
+    menu:
+        "'Papa, buy new shoes'":
+            show f at right 
+            f "Next month, these are fine."
+            "He had been saying next ever since Kabir was in class 10"
+            $ change("bond_dad", 10)
+        "Say nothing":
+            think "If I fail, what was all this for?"
+            $ change("stress", 10)
+
     
 
 
