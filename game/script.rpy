@@ -660,3 +660,30 @@ label class12_june:
         "Drink water and go":
             think "That was his problem... but now it's mine also"
     
+    jump class12_sunday
+
+label class12_sunday:
+    scene black with dissolve
+    "Class 12, July. A Sunday."
+    scene bg house with fade
+    show k at left 
+    show a at right 
+    "It was raining, Aarav was standing outside with a bat, fully wet."
+    if promised_aarav:
+        a "You promised, rain is not an excuse"
+    else:
+        a "I know you didnt promise me but i couldnt hold myself"
+    menu:
+        "Go and play cricket with Aarav in rain":
+            "For one hour he didnt care about any ranks, batch or Mr.Singh. Only a wet ball and two friends."
+            a "See? you still have that love for cricket in your heart."
+            $ change("friendship", 15)
+            $ change("stress", -15)
+
+        "'I really want to but I have a backlogs bro'":
+            a "Okay."
+            "He didnt argue this time"
+            think "Why didnt he say anything, is he upset?"
+            $ change("friendship",-10)
+            $ change("study",5)
+            
