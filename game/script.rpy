@@ -516,6 +516,30 @@ label meera_question:
             $ change("study", 5)
             $ change("stress", 5)
     return
-        
+
+default score11 = 0.0
+label class11_march:
+    scene black with with dissolve
+    "Classs 11, March"
+    call study_time
+    call mock_test
+    scene bg exam hall with fade 
+    show k at right 
+    show f at left
+
+    "Then came the final exam of Class 11"
+    $ score11 = max(45.0, min(95.0, 55 + study*(0.5) - stress*(0.1) - distraction*(0.5)))
+    "Kabir Scored [score11:.1f]%%"
+    if score11 >= 85:
+        f "Okay, but Class 12th is the real one"
+        $ change("bond_dad", 5)
+    else:
+        f "What is this result? Where is your mind these days??"
+        K "B-B-But dad, I had my classes for JEE too, I this is why i wasn't able to score in this exam "
+        f "Huhh, we'll see.Just score good in JEE atleast, I have spent all my savings on you."
+        $ change("stress", 10)
+        $ change("bond_dad", -5)
+
+    
 
 return
