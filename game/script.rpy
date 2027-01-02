@@ -592,4 +592,45 @@ label honest_result:
     f "...Atleast my son is not a cheater. "
     $ change("bond_dad", 15)
     think "It's the best thing he has said this year "
+
+
+label cheat_result:
+    $ cheated = True 
+    $ lies +=1
+    scene bg coaching with fade
+    show k at center
+    "Rank 3"
+    "His name was at the top of the wall in red letters."
+    scene bg living room with dissolve
+    show f at left 
+    show m at right 
+    "His father hugged him, Kabir waited 3 years for this hug." 
+    f "I am proud of you my son."
+    f "Rank 3, I always knew it."
+    $ change("bond_dad", 25)
+    $ change("stress", 15)
+    scene bg kabir room with dissolve
+    "Three days later the same number messaged again "
+    "'office is checking phones on friday. Your name is on my list.'"
+    menu:
+        "Tell mom everything":
+            show m at right 
+            m "You did a wrong thing, but atleast you told me."
+            m "Now we will set it right together"
+            $ change("bond_mom",20)
+            $ change("stress", -10)
+            $ change("bond_dad", -20)
+            "Next morning she took him to the office herself."
+            "They forgave him for his honesty but had to move him to batch C."
+            "His father did not speak to him for nine days."
+
+        "Delete the message and keep quiet":
+            $ change("stress", 20)
+            $ change("study", -6)
+            "Friday passed, nobody called him."
+            "But now he was in the SRG batch, however he couldnt understand one word there."
+
+    if dating:
+        mee "Rank 3? You couldnt even solve that question with me last week..."
+        $ change("meera", -10)
     
