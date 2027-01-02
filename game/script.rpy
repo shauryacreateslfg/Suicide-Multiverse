@@ -716,3 +716,32 @@ label class12_diwali:
             "The diya burnt alone till the oil got over."
             $ change("study", 5)
             $ change("stress",8)
+
+    jump class12_november
+
+label class12_november:
+    scene black with dissolve
+    "Class 12, November"
+    call study_time
+    scene bg living room
+    show k at center 
+    show f at left
+    show m at right 
+    "Then came the relatives for Kabir's birthday "
+    "Before even drinking the tea the asked which IIT and branch?"
+    f "CSE of course, His mocks ar egoing excellent. "
+    if lies >0 :
+        think "He is saying this just because i lied to him"
+        $ change("stress", 8)
+    menu:
+        "smile and nod":
+            $ change("stress", 8)
+        "'I am not sure yet '":
+            f "He is just joking."
+            m "It's okay even if he isnt sure, he'll figure it out by time"
+            $ change("bond_mom", 8)
+            $ change("bond_dad", -5)
+    
+
+
+
