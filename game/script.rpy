@@ -592,7 +592,7 @@ label honest_result:
     f "...Atleast my son is not a cheater. "
     $ change("bond_dad", 15)
     think "It's the best thing he has said this year "
-
+    jump class12_june
 
 label cheat_result:
     $ cheated = True 
@@ -633,4 +633,30 @@ label cheat_result:
     if dating:
         mee "Rank 3? You couldnt even solve that question with me last week..."
         $ change("meera", -10)
+    jump class12_june
+
+label class12_june:
+    scene black with dissolve
+    "Class 12, June"
+    call study_time
+    scene bg living room
+    show k at left 
+     
+    "At 1 AM Kabir came to drink water and saw his father sleeping on the sofa"
+    "In his hand was an old admit card with his father's name written on it"
+    show f at right 
+    "His father opened his eyes and saw Kabir looking at it."
+    f "....I missed it by four marks."
+    f "My father didnt talk to me for one month"
+    menu:
+        "'Did you then feel good about it dad?'":
+            "His father kept looking at him."
+            f "No, I didnt."
+            $ change("bond_dad", 15)
+        "'Dont worry dad I wont miss it.'":
+            f "That's my son."
+            $ change("bond_dad", 8)
+            $ change("stress", 12)
+        "Drink water and go":
+            think "That was his problem... but now it's mine also"
     
